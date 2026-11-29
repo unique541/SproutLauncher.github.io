@@ -1,12 +1,15 @@
-﻿<!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sprout Launcher · 让每一次启动都像发芽一样轻快</title>
-<meta name="description" content="Sprout Launcher 是一款基于 Python + PySide6 + QML 打造的 Minecraft 启动器，内置版本库管理、Modrinth 模组市场、一键联机与微软账号登录。" />
-<meta name="theme-color" content="#06080c" />
-<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" />
+<meta name="description" content="Sprout Launcher 是一款基于 Python + PySide6 + QML 打造的 Minecraft 启动器，内置微软账号登录、版本与实例管理、Modrinth / CurseForge 模组市场、P2P 联机、诊断工具与自动更新。" />
+<meta name="theme-color" content="#F5F6F4" />
+<link rel="icon" href="./assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="./assets/img/favicon-64.png" sizes="64x64" type="image/png" />
+<link rel="icon" href="./assets/img/icon-512.png" sizes="512x512" type="image/png" />
+<link rel="apple-touch-icon" href="./assets/img/icon-180.png" />
 <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
@@ -30,7 +33,9 @@
 <header class="nav" id="nav">
   <div class="nav-inner wrap">
     <a class="brand" href="#top" aria-label="Sprout Launcher 首页">
-      <img src="./assets/img/logo.svg" alt="" class="brand-logo" width="34" height="34" />
+      <span class="brand-logo" aria-hidden="true">
+        <img src="./assets/img/icon-512.png" alt="" width="34" height="34" />
+      </span>
       <span class="brand-name">Sprout<span class="brand-sub">Launcher</span></span>
     </a>
 
@@ -63,38 +68,88 @@
 
   <!-- HERO -->
   <section class="hero wrap">
-    <div class="hero-badge reveal">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      Python · PySide6 · QML 原生渲染
-    </div>
+    <div class="hero-grid">
 
-    <h1 class="hero-title" id="heroTitle" aria-label="让每一次启动，都像发芽一样轻快">
-      <span aria-hidden="true" data-split>让每一次启动，都像发芽一样轻快</span>
-    </h1>
+      <!-- 左：文案 -->
+      <div class="hero-copy">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="badge-text">Download starter · <span data-gh-version>v0.3.3</span></span>
+          <svg class="badge-arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4.8 12h13.4m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
 
-    <p class="hero-sub reveal" data-delay="120">
-      为 Minecraft 打造的桌面启动器 —— 版本库、模组市场、一键联机与微软账号登录，
-      装好即用，零配置启动。
-    </p>
+        <h1 class="hero-title" id="heroTitle" data-split aria-label="让每一次启动，都像发芽一样轻快">
+          <span class="hl-line" aria-hidden="true">让每一次启动</span>
+          <span class="hl-line" aria-hidden="true">都像发芽一样轻快</span>
+        </h1>
 
-    <p class="hero-typed reveal" data-delay="200">
-      <span class="typed-prefix">&gt;</span>
-      <span id="typed" class="typed-text"></span><span class="caret" aria-hidden="true"></span>
-    </p>
+        <p class="hero-sub reveal" data-delay="120">
+          为 Minecraft 打造的桌面启动器 —— 微软账号登录、版本与实例管理、Modrinth / CurseForge
+          模组市场与 P2P 联机，装好即用，零配置启动。
+        </p>
 
-    <div class="hero-actions reveal" data-delay="280">
-      <a class="btn btn-primary btn-lg magnetic" href="#download">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 17.5v1.7A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        下载安装包
-      </a>
-      <a class="btn btn-ghost btn-lg magnetic" href="https://github.com/unique541/Sprout-Launcher" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5.5 3.5 12 8 18.5M16 5.5 20.5 12 16 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        查看源码
-      </a>
+        <p class="hero-typed reveal" data-delay="200">
+          <span class="typed-prefix">&gt;</span>
+          <span id="typed" class="typed-text"></span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <div class="hero-actions reveal" data-delay="280">
+          <a class="btn btn-primary btn-lg magnetic" href="#download">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 17.5v1.7A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            下载启动器
+          </a>
+          <a class="btn btn-ghost btn-lg magnetic" href="https://github.com/unique541/Sprout-Launcher" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 5.5 3.5 12 8 18.5M16 5.5 20.5 12 16 18.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            查看源码
+          </a>
+        </div>
+
+        <div class="hero-meta reveal" data-delay="340">
+          <span><i class="meta-dot" aria-hidden="true"></i>Windows 10 / 11</span>
+          <span data-gh-size>约 109 MB</span>
+          <span>无需管理员权限</span>
+        </div>
+      </div>
+
+      <!-- 右：3D 悬浮插画（纯 CSS / SVG 手写） -->
+      <div class="hero-art reveal" data-delay="220" aria-hidden="true">
+        <div class="art-stage">
+          <div class="art-glow"></div>
+
+          <div class="art-halo halo-a"></div>
+          <div class="art-halo halo-b"></div>
+          <div class="art-halo halo-c"></div>
+          <div class="art-orbit"></div>
+
+          <div class="art-cube">
+            <span class="cube-top"></span>
+            <span class="cube-body"></span>
+            <img class="art-icon" src="./assets/img/icon-512.png" alt="" width="512" height="512" />
+          </div>
+          <div class="art-shadow"></div>
+
+          <span class="art-p p1"></span>
+          <span class="art-p p2"></span>
+          <span class="art-p p3"></span>
+          <span class="art-p p4"></span>
+          <span class="art-p p5"></span>
+          <span class="art-p p6"></span>
+
+          <svg class="art-wave" viewBox="0 0 200 40" aria-hidden="true">
+            <path d="M4 26c14-16 26 10 40 0s26-18 40 0 26 12 40 0 26-10 40 2" fill="none" stroke="#7FC3A0" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9" opacity=".85"/>
+          </svg>
+
+          <span class="art-shape shape-a"></span>
+          <span class="art-shape shape-b"></span>
+          <span class="art-ringlet shape-c"></span>
+          <span class="art-spark sp1"></span>
+          <span class="art-spark sp2"></span>
+        </div>
+      </div>
     </div>
 
     <!-- 应用窗口示意 -->
-    <div class="mock reveal" data-delay="360">
+    <div class="mock reveal" data-delay="420">
       <div class="mock-window" id="mockWindow">
         <div class="mock-titlebar">
           <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
@@ -108,7 +163,7 @@
             <div class="mock-side-item"><i class="msi-dot"></i>联机大厅</div>
             <div class="mock-side-item"><i class="msi-dot"></i>存档检测</div>
             <div class="mock-side-item"><i class="msi-dot"></i>设置</div>
-            <div class="mock-side-foot">v1.0.0</div>
+            <div class="mock-side-foot">v0.3.3</div>
           </aside>
           <div class="mock-main">
             <div class="mock-main-head">
@@ -155,8 +210,6 @@
         <div><strong>启动成功</strong><span>1.20.1 已进入游戏</span></div>
       </div>
     </div>
-
-    <div class="hero-fade" aria-hidden="true"></div>
   </section>
 
   <!-- 统计 -->
@@ -164,7 +217,7 @@
     <div class="stats-grid stagger">
       <div class="stat-card">
         <div class="stat-num"><span data-count="3">0</span></div>
-        <div class="stat-label">支持平台<em>Windows · Linux · macOS</em></div>
+        <div class="stat-label">核心功能<em>账号 · 实例 · 模组 · 联机</em></div>
       </div>
       <div class="stat-card">
         <div class="stat-num"><span data-count="100">0</span><small>%</small></div>
@@ -176,7 +229,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-num"><span class="inf">∞</span></div>
-        <div class="stat-label">模组资源<em>Modrinth 直连</em></div>
+        <div class="stat-label">模组资源<em>Modrinth · CurseForge</em></div>
       </div>
     </div>
   </section>
@@ -190,55 +243,48 @@
     </div>
 
     <div class="feature-grid stagger">
-      <article class="feature-card tilt">
-        <div class="feat-icon icon-green">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="16.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        </div>
-        <h3>版本库管理</h3>
-        <p>官方版本、Forge、Fabric、Quilt 一键切换，继承链自动合并，规则求值不依赖 UI 即可单独验证。</p>
-      </article>
-
-      <article class="feature-card tilt">
-        <div class="feat-icon icon-cyan">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6L12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11.6v9.2M12 11.6 4.4 7.4M12 11.6l7.6-4.2" stroke="currentColor" stroke-width="1.6"/></svg>
-        </div>
-        <h3>模组市场</h3>
-        <p>直连 Modrinth 资源库，前置依赖递归解析，缺什么补什么，装完直接进游戏。</p>
-      </article>
-
-      <article class="feature-card tilt">
-        <div class="feat-icon icon-violet">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="8" cy="8.6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.6" cy="8.6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 19.2c.6-2.6 2.4-4 4.6-4s4 1.4 4.6 4M12.4 19.2c.6-2.6 2.4-4 4.6-4s4 1.4 4.6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <h3>一键联机</h3>
-        <p>内置联机模块，开房、加入、查看延迟，都不需要再折腾端口映射和配置文件。</p>
-      </article>
-
-      <article class="feature-card tilt">
-        <div class="feat-icon icon-amber">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10.4" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.4V7.8a3.8 3.8 0 0 1 7.6 0v2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.5" fill="currentColor"/></svg>
-        </div>
-        <h3>微软账号登录</h3>
-        <p>OAuth 设备码流程，浏览器授权后自动回跳，账号信息本地加密隔离，多账号互不干扰。</p>
-      </article>
-
-      <article class="feature-card tilt">
-        <div class="feat-icon icon-blue">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.4 4.6 6.6v5.6c0 4.3 3.1 7 7.4 8.4 4.3-1.4 7.4-4.1 7.4-8.4V6.6L12 3.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.1 11.4 14.7l4-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>存档检测</h3>
-        <p>启动前扫描存档目录结构与完整性，把可能崩档的隐患提前拦在进入游戏之前。</p>
-      </article>
-
-      <article class="feature-card tilt">
-        <div class="feat-icon icon-pink">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.5 3.6h11A1.9 1.9 0 0 1 19.4 5.5v13a1.9 1.9 0 0 1-1.9 1.9h-11A1.9 1.9 0 0 1 4.6 18.5v-13A1.9 1.9 0 0 1 6.5 3.6Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.4v7M8.5 11.9h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <h3>一键安装包</h3>
-        <p>Inno Setup 封装安装程序，桌面与开始菜单快捷方式、卸载入口自动就位，无需解压再配置。</p>
-      </article>
-    </div>
-  </section>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-amber"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="10.4" width="16" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.4V7.8a3.8 3.8 0 0 1 7.6 0v2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.5" fill="currentColor"/></svg></div>
+      <h3>微软账号登录</h3>
+      <p>OAuth 设备码流程，浏览器授权后自动回跳；登录前强制校验正版所有权，账号令牌本地加密隔离，多账号互不干扰。</p>
+    </article>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-green"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="16.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+      <h3>版本与实例管理</h3>
+      <p>官方版本、Forge、Fabric、Quilt 任选，每个版本独立成实例；继承链自动合并，启动参数与内存分配按实例记忆。</p>
+    </article>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-blue"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.4 4.6 6.6v5.6c0 4.3 3.1 7 7.4 8.4 4.3-1.4 7.4-4.1 7.4-8.4V6.6L12 3.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.1 11.4 14.7l4-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>存档与目录扫描</h3>
+      <p>多目录扫描、游戏目录自动添加，存档实例一键切换；游戏退出后可按设定自动重启，来回切版本不用重开。</p>
+    </article>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-cyan"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6L12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11.6v9.2M12 11.6 4.4 7.4M12 11.6l7.6-4.2" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <h3>Modrinth · CurseForge 模组</h3>
+      <p>双源检索模组，前置依赖递归解析，缺什么补什么；模组列表滚动到底自动续载，装完直接进游戏。</p>
+    </article>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-violet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="8" cy="8.6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.6" cy="8.6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.4 19.2c.6-2.6 2.4-4 4.6-4s4 1.4 4.6 4M12.4 19.2c.6-2.6 2.4-4 4.6-4s4 1.4 4.6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <h3>P2P 联机</h3>
+      <p>内置联机模块，房间直连不折腾端口映射；开房、加入、延迟一目了然。</p>
+    </article>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-pink"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.8 4.4a4.6 4.6 0 0 0 5.6 6.2L9.2 21.8a3 3 0 0 1-4.2-4.2L16.2 6.4a4.6 4.6 0 0 1-1.4-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.2 16.4l1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <h3>诊断工具</h3>
+      <p>启动前置检查自动跑：环境依赖、镜像连通性、API Key 状态逐项核对，问题在哪一步看得清清楚楚。</p>
+    </article>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-green"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>自动更新</h3>
+      <p>从 GitHub 仓库检查新版本，发现更新可直接下载覆盖安装；实例、存档与账号数据不会被覆盖。</p>
+    </article>
+    <article class="feature-card tilt">
+      <div class="feat-icon icon-amber"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13.6 3 6 13.4h4.8L9.8 21l7.8-10.6h-4.9L13.6 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <h3>下载加速</h3>
+      <p>镜像与并发下载链路，安装包与模组文件同时拉取，减少重复握手开销，装模组不用干等。</p>
+    </article>
+  </div>
+</section>
 
   <!-- 功能展示 -->
   <section class="section wrap" id="showcase">
@@ -249,56 +295,52 @@
     </div>
 
     <div class="showcase reveal">
-      <div class="showcase-tabs" role="tablist" aria-label="功能切换">
-        <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
-        <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="0">版本库</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="1">模组市场</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="2">联机大厅</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="3">存档检测</button>
+        <div class="showcase-tabs" role="tablist" aria-label="功能切换">
+      <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+      <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="0">版本库</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="1">模组市场</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="2">联机大厅</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="3">诊断工具</button>
+    </div>
+    <div class="showcase-stage">
+      <div class="tab-panel is-active">
+        <div class="panel-head"><h3>版本库</h3><p>按版本、加载器、模组数量自由分组，每个版本一个独立实例。</p></div>
+        <div class="panel-visual">
+          <div class="pv-row"><i class="pv-dot green"></i><span>1.20.1 · Fabric</span><em>42 mods</em></div>
+          <div class="pv-row"><i class="pv-dot cyan"></i><span>1.19.4 · Forge</span><em>18 mods</em></div>
+          <div class="pv-row"><i class="pv-dot violet"></i><span>1.21 · Vanilla</span><em>0 mods</em></div>
+          <div class="pv-row"><i class="pv-dot amber"></i><span>1.18.2 · Quilt</span><em>7 mods</em></div>
+        </div>
       </div>
-
-      <div class="showcase-stage">
-        <div class="tab-panel is-active" data-panel="0">
-          <div class="panel-head"><h3>版本库</h3><p>按版本、加载器、模组数量自由分组，启动参数自动生成。</p></div>
-          <div class="panel-visual">
-            <div class="pv-row"><i class="pv-dot green"></i><span>1.20.1 · Fabric</span><em>42 mods</em></div>
-            <div class="pv-row"><i class="pv-dot cyan"></i><span>1.19.4 · Forge</span><em>18 mods</em></div>
-            <div class="pv-row"><i class="pv-dot violet"></i><span>1.21 · Vanilla</span><em>0 mods</em></div>
-            <div class="pv-row"><i class="pv-dot amber"></i><span>1.18.2 · Quilt</span><em>7 mods</em></div>
-          </div>
+      <div class="tab-panel">
+        <div class="panel-head"><h3>模组市场</h3><p>Modrinth 与 CurseForge 双源检索，前置依赖自动补齐。</p></div>
+        <div class="panel-visual">
+          <div class="pv-row"><i class="pv-dot green"></i><span>Sodium · Modrinth</span><em>已安装</em></div>
+          <div class="pv-row"><i class="pv-dot cyan"></i><span>JEI · CurseForge</span><em>前置已补全</em></div>
+          <div class="pv-row"><i class="pv-dot violet"></i><span>Iris Shaders</span><em>镜像加速中</em></div>
+          <div class="pv-row"><i class="pv-dot amber"></i><span>Create 机械动力</span><em>待更新</em></div>
         </div>
-
-        <div class="tab-panel" data-panel="1">
-          <div class="panel-head"><h3>模组市场</h3><p>搜索、筛选、前置检查与安装合并为一步。</p></div>
-          <div class="panel-visual pv-grid">
-            <div class="pv-tile"><i></i><span>Sodium</span><em>优化</em></div>
-            <div class="pv-tile"><i></i><span>Iris</span><em>光影</em></div>
-            <div class="pv-tile"><i></i><span>JEI</span><em>查询</em></div>
-            <div class="pv-tile"><i></i><span>Fabric API</span><em>前置</em></div>
-            <div class="pv-tile"><i></i><span>Lithium</span><em>优化</em></div>
-            <div class="pv-tile"><i></i><span>Create</span><em>科技</em></div>
-          </div>
+      </div>
+      <div class="tab-panel">
+        <div class="panel-head"><h3>联机大厅</h3><p>P2P 直连开房，延迟与在线房间一屏可见。</p></div>
+        <div class="panel-visual">
+          <div class="pv-row"><i class="pv-dot green"></i><span>Steve 的房间 · 1.20.1</span><em>延迟 24 ms</em></div>
+          <div class="pv-row"><i class="pv-dot cyan"></i><span>Alex 的房间 · 1.19.4</span><em>延迟 51 ms</em></div>
+          <div class="pv-row"><i class="pv-dot violet"></i><span>P2P 直连 · 无需端口映射</span><em>已连接</em></div>
+          <div class="pv-row"><i class="pv-dot amber"></i><span>局域网发现</span><em>2 个房间</em></div>
         </div>
-
-        <div class="tab-panel" data-panel="2">
-          <div class="panel-head"><h3>联机大厅</h3><p>开一个房间，把邀请丢给朋友，就这么简单。</p></div>
-          <div class="panel-visual">
-            <div class="pv-row"><i class="pv-dot green"></i><span>Steve 的房间 · 1.20.1</span><em>12ms</em></div>
-            <div class="pv-row"><i class="pv-dot cyan"></i><span>Alex 的世界 · 原版</span><em>38ms</em></div>
-            <div class="pv-row"><i class="pv-dot violet"></i><span>末地远征队 · Fabric</span><em>56ms</em></div>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="3">
-          <div class="panel-head"><h3>存档检测</h3><p>结构、版本、依赖三重校验，崩档风险提前暴露。</p></div>
-          <div class="panel-visual">
-            <div class="pv-row"><i class="pv-dot green"></i><span>新世界（1.20.1）</span><em>正常</em></div>
-            <div class="pv-row"><i class="pv-dot amber"></i><span>生存存档 · 大世界</span><em>建议备份</em></div>
-            <div class="pv-row"><i class="pv-dot green"></i><span>创造试验场</span><em>正常</em></div>
-          </div>
+      </div>
+      <div class="tab-panel">
+        <div class="panel-head"><h3>诊断工具</h3><p>启动前置检查逐项跑一遍，问题定位到具体环节。</p></div>
+        <div class="panel-visual">
+          <div class="pv-row"><i class="pv-dot green"></i><span>运行环境与依赖</span><em>通过</em></div>
+          <div class="pv-row"><i class="pv-dot cyan"></i><span>镜像连通性</span><em>已连接</em></div>
+          <div class="pv-row"><i class="pv-dot violet"></i><span>API Key 状态</span><em>有效</em></div>
+          <div class="pv-row"><i class="pv-dot amber"></i><span>Java 运行时探测</span><em>1.21 就绪</em></div>
         </div>
       </div>
     </div>
+  </div>
   </section>
 
   <!-- 上手流程 -->
@@ -325,7 +367,7 @@
     <div class="section-head reveal">
       <span class="eyebrow">DOWNLOAD</span>
       <h2 class="section-title">选一个平台，开始发芽</h2>
-      <p class="section-desc">下载的是 Inno Setup 封装的安装程序，不是免安装绿色版；安装后自带开始菜单、桌面快捷方式与标准卸载入口。</p>
+      <p class="section-desc">下载的是 Inno Setup 封装的安装程序，不是免安装绿色版；安装后自带开始菜单、桌面快捷方式与标准卸载入口。版本号、文件名与体积由页面在加载时向 GitHub Release 接口实时读取。</p>
     </div>
 
     <div class="download-grid stagger">
@@ -335,9 +377,9 @@
           <span class="dl-tag">推荐</span>
         </div>
         <h3>Windows</h3>
-        <p>Windows 10 / 11 · v0.1.0 安装程序（Setup）</p>
-        <a class="btn btn-primary btn-block shimmer" href="https://github.com/unique541/Sprout-Launcher/releases/latest/download/SproutLauncher-Setup-0.1.0.exe">下载安装程序</a>
-        <p class="dl-meta">SproutLauncher-Setup-0.1.0.exe · 约 161 MB</p>
+        <p>Windows 10 / 11 · <span data-gh-version>v0.3.3</span> 安装程序（Setup）</p>
+        <a class="btn btn-primary btn-block shimmer" data-gh-download href="https://github.com/unique541/Sprout-Launcher/releases/latest/download/SproutLauncher-Setup-0.3.3.exe">下载安装程序</a>
+        <p class="dl-meta"><span data-gh-file>SproutLauncher-Setup-0.3.3.exe</span> · <span data-gh-size>约 109 MB</span></p>
       </article>
 
       <article class="dl-card">
@@ -358,6 +400,7 @@
         <a class="btn btn-ghost btn-block shimmer" href="https://github.com/unique541/Sprout-Launcher" target="_blank" rel="noopener">关注仓库动态</a>
       </article>
     </div>
+    <p class="dl-note">版本数据来自 GitHub Release 接口（<a href="https://github.com/unique541/Sprout-Launcher/releases/latest" target="_blank" rel="noopener">unique541/Sprout-Launcher</a>）· 更新于 <span data-gh-updated>2026-11-28</span></p>
   </section>
 
   <!-- 更新日志 -->
@@ -365,25 +408,30 @@
     <div class="section-head reveal">
       <span class="eyebrow">CHANGELOG</span>
       <h2 class="section-title">一直在长</h2>
-      <p class="section-desc">最近几轮迭代主要落在下载速度、启动稳定性与界面细节上。</p>
+      <p class="section-desc">从 0.1.0 的第一个安装包，到 0.3.3 的镜像与前置检查修复，每一轮都在补真实使用里暴露的问题。</p>
     </div>
 
     <ol class="log-list stagger">
       <li class="log-item">
         <span class="log-dot"></span>
-        <div><h3>下载与安装体验</h3><p>优化并发下载链路，减少重复握手开销；安装程序补齐快捷方式与卸载入口。</p></div>
+        <div>
+          <h3><span class="log-ver">v0.3.3</span><span class="log-date">2026-11-28</span><span class="log-tag">最新</span></h3>
+          <p>修复前置检查检不出、直接显示已具备的问题；修复已连接镜像却仍提示需要 API Key 的问题；修复模组界面滚动到底不自动加载的 bug。</p>
+        </div>
       </li>
       <li class="log-item">
         <span class="log-dot"></span>
-        <div><h3>启动链路</h3><p>完善版本继承链合并与 JVM 参数规则求值，跨平台参数不再互相污染。</p></div>
+        <div>
+          <h3><span class="log-ver">v0.3.1</span><span class="log-date">2026-11-22</span></h3>
+          <p>加入更新功能，启动器可直接从 GitHub 仓库获取新版本。</p>
+        </div>
       </li>
       <li class="log-item">
         <span class="log-dot"></span>
-        <div><h3>模组市场</h3><p>前置依赖递归解析，安装前给出明确的缺失提示。</p></div>
-      </li>
-      <li class="log-item">
-        <span class="log-dot"></span>
-        <div><h3>界面细节</h3><p>统一主题 token 与过渡动效，列表切换不再突兀。</p></div>
+        <div>
+          <h3><span class="log-ver">v0.1.0</span><span class="log-date">2026-11-18</span><span class="log-tag">首个版本</span></h3>
+          <p>PySide6 + QML 桌面启动器首个版本：微软 OAuth 设备码登录并强制校验正版所有权、多目录扫描与游戏目录自动添加、存档实例管理、退出后按设定自动重启，打包为单文件 exe 并附带 Inno Setup 安装程序。</p>
+        </div>
       </li>
     </ol>
   </section>
@@ -406,7 +454,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">模组从哪里下载？<span class="faq-arrow" aria-hidden="true"></span></button>
-        <div class="faq-a"><div class="faq-a-inner"><p>来自 Modrinth。安装前会检查前置依赖，缺失的组件会一并提示并下载。</p></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><p>默认走 Modrinth，也支持 CurseForge 双源检索。安装前会递归检查前置依赖，缺失的组件会一并提示并下载，可开启镜像加速。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">下载的是安装程序还是免安装版？<span class="faq-arrow" aria-hidden="true"></span></button>
@@ -424,6 +472,15 @@
         <button class="faq-q" type="button" aria-expanded="false">需要自己装 Java 吗？<span class="faq-arrow" aria-hidden="true"></span></button>
         <div class="faq-a"><div class="faq-a-inner"><p>不强制。启动器会探测本机 Java，缺失时按版本需求提示补全。</p></div></div>
       </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">启动器会自动更新吗？<span class="faq-arrow" aria-hidden="true"></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>会。从 0.3.1 起支持从 GitHub 仓库检查更新，发现新版本可直接下载覆盖安装，实例、存档与账号数据都保留。</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">启动出问题怎么排查？<span class="faq-arrow" aria-hidden="true"></span></button>
+        <div class="faq-a"><div class="faq-a-inner"><p>打开内置诊断工具，它会逐项核对运行环境与依赖、镜像连通性与 API Key 状态，并给出具体哪一步没通过，便于定位是网络、Java 还是模组的问题。</p></div></div>
+      </div>
     </div>
   </section>
 
@@ -432,7 +489,9 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <img src="./assets/img/logo.svg" alt="" width="30" height="30" />
+      <span class="footer-logo" aria-hidden="true">
+        <img src="./assets/img/icon-512.png" alt="" width="30" height="30" />
+      </span>
       <div>
         <strong>Sprout Launcher</strong>
         <span>Python · PySide6 · QML</span>

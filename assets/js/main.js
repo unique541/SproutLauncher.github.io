@@ -18,7 +18,9 @@
     var saved = null;
     try { saved = localStorage.getItem('sprout-theme'); } catch (e) { saved = null; }
     var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    root.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    root.setAttribute('data-theme', saved || 'light' || (prefersLight ? 'light' : 'dark'));
+    var metaEl = document.querySelector('meta[name="theme-color"]');
+    if (metaEl) metaEl.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#101214' : '#F5F6F4');
 
     var btn = $('#themeToggle');
     if (!btn) return;
@@ -27,7 +29,7 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('sprout-theme', next); } catch (e) { /* ignore */ }
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', next === 'dark' ? '#06080c' : '#f4f7fb');
+      if (meta) meta.setAttribute('content', next === 'dark' ? '#101214' : '#F5F6F4');
     });
   })();
 
@@ -35,18 +37,23 @@
   (function splitTitle() {
     var host = $('[data-split]');
     if (!host) return;
-    var text = host.textContent.trim();
-    host.textContent = '';
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < text.length; i++) {
-      var ch = text.charAt(i);
-      var span = document.createElement('span');
-      span.className = 'char';
-      span.style.setProperty('--i', i);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      frag.appendChild(span);
-    }
-    host.appendChild(frag);
+    var lines = $$('.hl-line', host);
+    if (!lines.length) lines = [host];
+    var idx = 0;
+    lines.forEach(function (line) {
+      var text = line.textContent.replace(/\s+/g, ' ').trim();
+      line.textContent = '';
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < text.length; i++) {
+        var ch = text.charAt(i);
+        var span = document.createElement('span');
+        span.className = 'char';
+        span.style.setProperty('--i', idx++);
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        frag.appendChild(span);
+      }
+      line.appendChild(frag);
+    });
   })();
 
   /* ---------------- 滚动进度 / 导航 / 回到顶部 ---------------- */
@@ -124,6 +131,10 @@
       pointer.x += (pointer.tx - pointer.x) * 0.045;
       pointer.y += (pointer.ty - pointer.y) * 0.045;
 
+      var light = document.documentElement.getAttribute('data-theme') !== 'dark';
+      var tint = light ? '47, 122, 87' : '87, 175, 131';
+      var boost = light ? 0.5 : 1;
+
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         s.y += s.vy;
@@ -135,11 +146,11 @@
 
         var px = s.x + pointer.x * (s.r * 5);
         var py = s.y + pointer.y * (s.r * 5);
-        var alpha = s.a * (0.55 + 0.45 * Math.sin(s.tw));
+        var alpha = s.a * (0.55 + 0.45 * Math.sin(s.tw)) * boost;
 
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(160, 245, 205, ' + alpha.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + tint + ', ' + alpha.toFixed(3) + ')';
         ctx.fill();
       }
       raf = window.requestAnimationFrame(draw);
@@ -272,9 +283,9 @@
     var el = $('#typed');
     if (!el) return;
     var lines = [
-      '轻快启动 · 稳定下载 · 一键联机',
+      '轻快启动 · 稳定下载 · P2P 联机',
       'Python + PySide6 + QML 原生渲染',
-      'Modrinth 模组直连，前置自动补全'
+      'Modrinth / CurseForge 双源，前置自动补全'
     ];
     if (reduceMotion) { el.textContent = lines[0]; return; }
 
@@ -492,4 +503,115 @@
     });
   })();
 
+})();
+
+/* ---------------- GitHub Release 最新版本（运行时获取 + localStorage 缓存 10 分钟） ---------------- */
+(function releaseSync() {
+  var API = 'https://api.github.com/repos/unique541/Sprout-Launcher/releases/latest';
+  var KEY = 'sprout:release:latest';
+  var TTL = 10 * 60 * 1000;
+  var FALLBACK = {
+    version: '0.3.3',
+    name: 'SproutLauncher-Setup-0.3.3.exe',
+    url: 'https://github.com/unique541/Sprout-Launcher/releases/latest/download/SproutLauncher-Setup-0.3.3.exe',
+    size: 114629946,
+    published: '2026-11-28'
+  };
+
+  function qa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  function pickVersion(tag, name) {
+    var m = String(tag || '').match(/(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.]+)?)/);
+    if (m) return m[1];
+    m = String(name || '').match(/(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.]+)?)/);
+    return m ? m[1] : '';
+  }
+
+  function fmtSize(bytes) {
+    if (!bytes || bytes <= 0) return '';
+    var mb = bytes / 1048576;
+    if (mb >= 100) return '约 ' + Math.round(mb) + ' MB';
+    if (mb >= 10) return '约 ' + mb.toFixed(1) + ' MB';
+    return '约 ' + mb.toFixed(2) + ' MB';
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var mo = d.getMonth() + 1, da = d.getDate();
+    return d.getFullYear() + '-' + (mo < 10 ? '0' + mo : mo) + '-' + (da < 10 ? '0' + da : da);
+  }
+
+  function normalize(json) {
+    var assets = (json && json.assets) || [];
+    var exe = null, i;
+    for (i = 0; i < assets.length; i++) {
+      if (/\.exe$/i.test(assets[i].name || '')) { exe = assets[i]; break; }
+    }
+    if (!exe && assets.length) exe = assets[0];
+    var version = pickVersion(json.tag_name, exe && exe.name) || pickVersion(json.name, '');
+    var url = exe && exe.browser_download_url ? exe.browser_download_url : (json.html_url || '');
+    return {
+      version: version,
+      name: exe ? (exe.name || '') : '',
+      url: url,
+      size: exe ? exe.size : 0,
+      published: fmtDate(json.published_at || json.created_at)
+    };
+  }
+
+  function readCache() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || !obj.ts || !obj.data) return null;
+      if (Date.now() - obj.ts > TTL) return null;
+      return obj.data;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(data) {
+    try { window.localStorage.setItem(KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) {}
+  }
+
+  function apply(data) {
+    if (!data) return;
+    var ver = data.version ? 'v' + data.version : '';
+    qa('[data-gh-version]').forEach(function (el) { if (ver) el.textContent = ver; });
+    var size = fmtSize(data.size);
+    qa('[data-gh-size]').forEach(function (el) { if (size) el.textContent = size; });
+    qa('[data-gh-file]').forEach(function (el) { if (data.name) el.textContent = data.name; });
+    qa('[data-gh-download]').forEach(function (el) { if (data.url) el.setAttribute('href', data.url); });
+    qa('[data-gh-updated]').forEach(function (el) { if (data.published) el.textContent = data.published; });
+    document.documentElement.setAttribute('data-release', data.version || '');
+  }
+
+  function fetchLatest() {
+    if (typeof window.fetch !== 'function') return;
+    window.fetch(API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        var data = normalize(json);
+        if (!data.version && !data.url) throw new Error('empty release payload');
+        writeCache(data);
+        apply(data);
+      })
+      .catch(function () {
+        /* 网络不可用 / 触发限流：保留 HTML 中的静态兜底版本信息，不弹框打扰 */
+        apply(FALLBACK);
+      });
+  }
+
+  var cached = readCache();
+  apply(cached || FALLBACK);
+  if (!cached) fetchLatest();
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !readCache()) fetchLatest();
+  });
 })();
