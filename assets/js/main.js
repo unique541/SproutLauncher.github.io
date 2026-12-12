@@ -513,7 +513,7 @@
   var FALLBACK = {
     version: '0.3.3',
     name: 'SproutLauncher-Setup-0.3.3.exe',
-    url: 'https://github.com/unique541/Sprout-Launcher/releases/latest/download/SproutLauncher-Setup-0.3.3.exe',
+    url: 'https://github.com/unique541/Sprout-Launcher/releases/latest',
     size: 114629946,
     published: '2026-11-28'
   };
