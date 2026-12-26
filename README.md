@@ -11,7 +11,7 @@ AIGC:
 
 
 
-# Sprout Launcher 官网
+# CubePlay 官网
 
 纯静态官网，零构建、零外部依赖（无 CDN、无 npm），双击 `index.html` 即可预览，也可以直接托管到 GitHub Pages。
 
@@ -92,7 +92,7 @@ https://api.github.com/repos/unique541/Sprout-Launcher/releases/latest
 
 - 结果按 `10 分钟` 写入 `localStorage`（键 `sprout:release:latest`），过期后下次页面可见时重新拉取，避免频繁触发 GitHub 未授权接口限流（60 次/小时/IP）。
 - 接口失败（断网、限流、仓库异常）时静默回退到 HTML 内的静态兜底值，不弹框、不影响浏览。
-- 静态兜底值需随大版本更新手动同步：搜 `SproutLauncher-Setup-` 与 `data-gh-size`，以及 `main.js` 里的 `FALLBACK` 常量。
+- 静态兜底值仅用于接口不可用时的兜底展示，下载区不再硬编码版本号、文件名与体积；需要时同步 `main.js` 里的 `FALLBACK` 常量即可。
 - 页面根元素会写入 `data-release="0.3.3"` 属性，便于外部脚本 / 埋点读取当前展示版本。
 
 ## 主题配色

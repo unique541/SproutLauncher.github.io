@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sprout Launcher">
-  <title>Sprout Launcher</title>
-  <rect width="64" height="64" rx="7.5" fill="#2B2B2B"/>
-  <path d="M32 8L56 21 32 34 8 21Z" fill="#85BD50"/>
-  <path d="M8 21l24 13v18L8 39Z" fill="#5E8E37"/>
-  <path d="M56 21L32 34v18l24-13Z" fill="#3D6322"/>
-  <path d="M24 27.8L41.3 37.5 24 46.8Z" fill="#F3EEE2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><image width="512" height="512" href="icon-512.png"/></svg>
