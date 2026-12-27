@@ -703,11 +703,13 @@ html[data-theme="dark"] .halo-c { border-color: rgba(111, 186, 148, 0.3); }
   align-items: center;
   justify-content: center;
   z-index: 3;
-  filter: drop-shadow(0 34px 46px rgba(30, 64, 48, 0.35));
+  filter: drop-shadow(0 30px 42px rgba(0, 0, 0, 0.26));
   animation: cubeFloat 9s ease-in-out infinite;
 }
 
 .cube-body {
+  /* 已停用：绿色底衬比图标圆角更大，会从图标边缘露出一圈绿边（深色模式下更明显） */
+  display: none;
   position: absolute;
   inset: 0;
   border-radius: 30%;
@@ -727,6 +729,8 @@ html[data-theme="dark"] .halo-c { border-color: rgba(111, 186, 148, 0.3); }
 }
 
 .cube-top {
+  /* 已停用：同上，绿色顶面会从图标上沿露出绿边 */
+  display: none;
   position: absolute;
   left: 7%; right: 7%;
   top: -9%;
@@ -752,7 +756,7 @@ html[data-theme="dark"] .halo-c { border-color: rgba(111, 186, 148, 0.3); }
   height: 100%;
   object-fit: contain;
   border-radius: 26%;
-  filter: drop-shadow(0 30px 44px rgba(24, 54, 40, 0.34));
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.28));
 }
 
 .art-shadow {

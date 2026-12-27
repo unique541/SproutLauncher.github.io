@@ -1,0 +1,33 @@
+{
+  "name": "CubePlay",
+  "short_name": "CubePlay",
+  "description": "CubePlay 是一款基于 Python + PySide6 + QML 打造的 Minecraft 启动器。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F6F4",
+  "theme_color": "#F5F6F4",
+  "icons": [
+    {
+      "src": "./assets/img/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/img/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/img/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

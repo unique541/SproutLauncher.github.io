@@ -283,7 +283,7 @@
     var el = $('#typed');
     if (!el) return;
     var lines = [
-      '轻快启动 · 稳定下载 · P2P 联机',
+      '开箱即玩 · 稳定下载 · P2P 联机',
       'Python + PySide6 + QML 原生渲染',
       'Modrinth / CurseForge 双源，前置自动补全'
     ];
